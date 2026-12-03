@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Flood & Rain Monitor — 3D System</title>
+    <script type="text/javascript">
+      var segment = 1;
+      var pathSegmentsToKeep = window.location.pathname
+        .split("/")
+        .slice(0, segment + 1)
+        .join("/");
+      var l = window.location;
+      l.replace(
+        l.protocol +
+          "//" +
+          l.hostname +
+          (l.port ? ":" + l.port : "") +
+          pathSegmentsToKeep +
+          "/?p=/" +
+          window.location.pathname
+            .slice(pathSegmentsToKeep.length)
+            .replace(/&/g, "~and~") +
+          (l.search ? "&" + l.search.slice(1).replace(/&/g, "~and~") : "") +
+          l.hash,
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
